@@ -71,11 +71,11 @@
               };
               cargoArtifacts = craneLib.buildDepsOnly commonArgs;
               package = craneLib.buildPackage (commonArgs // { inherit cargoArtifacts; });
-              # Retain release checks used by the repositories' existing push hook.
-              # This cargo-semver-checks release parses rustdoc only through v57.
-              # Rust 1.96 emits v57; project build/test checks remain on latest stable.
-              semverToolchain = pkgs.rust-bin.stable."1.96.0".default;
-              semverCheck = pkgs.writeShellApplication {
+              # cargo-semver-checks 0.51 requires rustc >= 1.93; stay on the
+              # oldest toolchain that satisfies it so its rustdoc format
+              # stays within what the checker understands.
+              semverToolchain = pkgs.rust-bin.stable."1.93.0".default;
+              semverCheck = pkgs.writeNushellApplication {
                 name = "check-cargo-semver";
                 runtimeInputs = [
                   semverToolchain
@@ -84,16 +84,26 @@
                   # scripts, which needs a C compiler in PATH.
                   pkgs.stdenv.cc
                 ];
-                text = ''exec cargo semver-checks --workspace "$@"'';
+                text = ''
+                  def main [...args: string] {
+                    # Remove rustdoc artifacts from previous toolchain/check runs.
+                    ^cargo clean
+                    ^cargo semver-checks --workspace ...$args
+                  }
+                '';
               };
-              publishCheck = pkgs.writeShellApplication {
+              publishCheck = pkgs.writeNushellApplication {
                 name = "check-cargo-publish";
                 runtimeInputs = [
                   rustToolchain
                   # cargo publish --dry-run verifies the package by building it.
                   pkgs.stdenv.cc
                 ];
-                text = ''exec cargo publish --workspace --dry-run --allow-dirty "$@"'';
+                text = ''
+                  def main [...args: string] {
+                    ^cargo publish --workspace --dry-run --allow-dirty ...$args
+                  }
+                '';
               };
             in
             {
