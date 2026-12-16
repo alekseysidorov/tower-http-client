@@ -25,7 +25,6 @@ criterion = "0.8"
 futures-util = "0.3"
 headers = "0.4.1"
 http = "1.5"
-http-body = "1.1"
 http-body-reader = { version = "0.1", default-features = false }
 http-body-util = "0.1"
 include-utils = "0.2"
