@@ -3,7 +3,7 @@
 
   inputs = {
     # Keep the compiler and Nix package set on the same stable channel.
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     flake-parts.url = "github:hercules-ci/flake-parts";
 
     # Reuse the shared Rust overlay and project-source helper.
@@ -93,7 +93,11 @@
               treefmt = {
                 projectRootFile = "flake.nix";
                 programs = {
-                  nixfmt.enable = true;
+                  nixfmt = {
+                    enable = true;
+                    # The Haskell nixfmt cannot be bootstrapped on riscv64.
+                    package = pkgs.nixfmt-rs;
+                  };
                   rustfmt = {
                     enable = true;
                     package = rustToolchain;
