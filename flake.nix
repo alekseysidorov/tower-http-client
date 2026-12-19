@@ -143,7 +143,10 @@
                 test-all-features = rustDev.checks.nextest "--workspace --all-targets --all-features";
 
                 clippy = rustDev.checks.clippy "--workspace --all-targets --all-features -- -D warnings";
+                # Document this crate only; dependency docs are out of scope for the check.
                 doc = rustDev.checks.doc "--workspace --all-features --no-deps";
+                # Mirror what docs.rs does: nightly rustdoc, DOCS_RS=1, --cfg docsrs,
+                # scraped examples, vendored dependencies offline.
                 docs-rs = rustDevNightly.craneLib.cargoDoc {
                   inherit (rustDevNightly) cargoArtifacts;
 
