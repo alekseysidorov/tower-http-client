@@ -37,7 +37,6 @@ serde = { workspace = true, optional = true, features = ["derive"] }
 serde_json = { workspace = true, optional = true }
 serde_urlencoded = { workspace = true, optional = true }
 thiserror = { workspace = true }
-tower = { workspace = true, features = ["util"] }
 tower-layer = { workspace = true }
 tower-service = { workspace = true }
 url = { workspace = true, optional = true }
