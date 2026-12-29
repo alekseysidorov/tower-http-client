@@ -29,7 +29,6 @@ http-body-util = { workspace = true }
 include-utils = { workspace = true }
 pin-project = { workspace = true }
 reqwest = { workspace = true }
-thiserror = { workspace = true }
 tower-layer = { workspace = true }
 tower-service = { workspace = true }
 
@@ -38,6 +37,7 @@ anyhow = { workspace = true }
 pretty_assertions = { workspace = true }
 serde = { workspace = true, features = ["derive"] }
 serde_json = { workspace = true }
+thiserror = { workspace = true }
 tokio = { workspace = true, features = ["macros", "rt-multi-thread"] }
 tower = { workspace = true }
 tower-http = { workspace = true, features = ["request-id", "set-header", "util"] }
